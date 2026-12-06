@@ -41,7 +41,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/ally-config.js"></script>
 <script>
-const $=s=>document.querySelector(s),$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const KEY='ally-workspace-v1';
 let data={sites:[],products:[],orders:[],customers:[],media:[],teamInvites:[],settings:{},brief:''};
 try{data={...data,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
