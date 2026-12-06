@@ -1,35 +1,43 @@
 # ALLY
 
-**Everything you need. All in one place.**
+ALLY is a growing digital toolkit for small businesses, creators and everyday users.
 
-ALLY is a lightweight, responsive collection of free everyday tools. The first version is a static website built with plain HTML, CSS and JavaScript, so it can be hosted without a build step.
+## Current features
 
-## Included tools
+### ALLY Home
+- Word counter and case converter
+- JSON formatter and minifier
+- URL encoder / decoder
+- Base64 converter
+- Percentage calculator
+- Unit converter
+- Color picker
 
-- Word Counter
-- Case Converter
-- JSON Formatter / Minifier
-- URL Encoder / Decoder
-- Base64 Converter
-- Percentage Calculator
-- Unit Converter (length, weight, temperature)
-- Color Studio
+### ALLY Studio — `studio.html`
+- Website builder templates for online shops, cafes, barbers, portfolios, local services and courses
+- Live preview while editing business details
+- Editable business name, description, contact details, location, brand color and product/service list
+- Save a draft locally in the current browser
+- Export a standalone HTML storefront
+- Telegram bot starter code library (Python and Node.js examples) for shop menus, cafe order demos, appointment requests and FAQs
 
 ## Run locally
 
-Open `index.html` in a modern browser.
+Open `index.html` in a modern browser. Open `studio.html` to use the website builder and bot library.
 
-## Deploy
+## Important current limitations
 
-The project can be deployed as a static site using GitHub Pages, Netlify or Vercel. No API keys or server are required for the current tools.
+The exported business website is a static storefront. It does not yet include hosted customer accounts, a server-side admin dashboard, payment processing, persistent order storage, inventory synchronization or a live booking calendar. Those features require a secure backend and database. Telegram bot snippets are learning starters; they are not deployed or hosted bots.
 
 ## Roadmap
 
-- Add language switching (English, Uzbek and Russian)
-- Add more practical tools based on user feedback
-- Add optional accounts and saved workspace
-- Add AI features only after setting safe usage limits and a sustainable API budget
+1. Secure user accounts and a workspace for each business.
+2. Hosted website publishing and custom domains.
+3. Real order management, booking calendar and owner dashboard.
+4. Payment provider integrations with appropriate security.
+5. Expanded template marketplace and tested bot templates.
+6. Internationalization and accessibility improvements.
 
-## Note
+## Privacy
 
-This is an early MVP. The current tools run in the browser; no user input is sent to a backend.
+The current builder saves a draft only in the browser's local storage when the user chooses Save. The exported HTML runs as a static file. No backend is currently connected.
