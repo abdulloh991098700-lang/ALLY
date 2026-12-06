@@ -39,7 +39,7 @@ ALLY now has a first working cloud-integration layer in [Workspace](workspace.ht
 
 **Setup is still required:** enter your own Supabase Project URL and publishable key in [assets/ally-config.js](assets/ally-config.js), then run the base schema and migrations 002, 003 and 004 in the Supabase SQL Editor. Deploy the Edge Function separately. No credentials are included in this repository.
 
-This is not yet a production-complete platform: Published storefront rendering and basic order requests are now implemented. Hosting deployment must still be configured for public URLs to work. Full multi-page Studio content, file binaries, payment processing, email notifications, team invitations, rate limiting and verified custom domains still need integration. Local deletions are not yet reconciled to cloud records. See [backend setup](backend/README.md).
+This is not yet a production-complete platform: Published storefront rendering and basic order requests are now implemented. A Netlify static-hosting configuration is included in `netlify.toml`; connect the repository to a Netlify site to deploy it. Public URLs still require a configured Supabase project and the SQL migrations. Full multi-page Studio content, file binaries, payment processing, email notifications, team invitations, rate limiting and verified custom domains still need integration. Local deletions are not yet reconciled to cloud records. See [backend setup](backend/README.md).
 
 ## Expanded ALLY Workspace prototype
 
