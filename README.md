@@ -23,7 +23,7 @@ ALLY is a growing digital platform for small businesses, creators and everyday u
 
 ## Backend foundation — `backend/`
 
-The first backend foundation is now included:
+The backend foundation now includes:
 - PostgreSQL schema for profiles, workspaces, workspace members, sites, products, orders and order items
 - Supabase Auth signup trigger that creates a profile and a first workspace
 - Row Level Security (RLS) policies to isolate business data by workspace
@@ -51,7 +51,8 @@ Telegram bot snippets are learning starters; they are not deployed or hosted bot
 4. Add hosted website publishing and custom domains.
 5. Add payment provider integrations and booking calendars.
 6. Expand the template marketplace and tested Telegram bot templates.
-7. Improve internationalization, accessibility and mobile experience.
+7. Complete English, Uzbek and Russian interface translations, locale-aware formatting and accessibility.
+8. Expand supported countries, currencies, payment providers and verified custom domains after regional testing and legal review.
 
 ## Privacy and security
 
