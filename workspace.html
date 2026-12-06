@@ -56,6 +56,7 @@ async function loadCloudData(){
  const m=await supabaseClient.from('workspace_members').select('workspace_id,role').eq('user_id',cloudSession.user.id).limit(1).maybeSingle();
  if(m.error)throw m.error;if(!m.data)throw new Error('Your account has no workspace membership yet. Check that migration 001 ran successfully.');
  cloudWorkspaceId=m.data.workspace_id;
+ const localCopy=JSON.parse(localStorage.getItem(KEY)||'{}');
  const [ws,sites,products,orders,customers,media]=await Promise.all([
   supabaseClient.from('workspaces').select('*').eq('id',cloudWorkspaceId).single(),
   supabaseClient.from('sites').select('*').eq('workspace_id',cloudWorkspaceId).order('created_at'),
@@ -65,12 +66,13 @@ async function loadCloudData(){
   supabaseClient.from('media_assets').select('*').eq('workspace_id',cloudWorkspaceId).order('created_at')
  ]);
  for(const x of [ws,sites,products,orders,customers,media])if(x.error)throw x.error;
- data.sites=sites.data.map(s=>({id:s.id,name:s.name,type:s.business_type,language:s.locale||'en',description:s.description,status:s.status,slug:s.slug}));
- data.products=products.data.map(p=>({id:p.id,name:p.name,price:Number(p.price),currency:p.currency,category:p.category||'General',description:p.description}));
- data.orders=orders.data.map(o=>({id:o.id,customer:o.customer_name,total:Number(o.total_amount),currency:o.currency,status:o.status,date:new Date(o.created_at).toLocaleDateString()}));
- data.customers=customers.data.map(x=>({id:x.id,name:x.name,contact:x.contact,notes:x.notes}));
- data.media=media.data.map(x=>({id:x.id,name:x.name,url:x.asset_url}));
- data.settings={...(data.settings||{}),name:ws.data.name,country:ws.data.country_code||'',locale:ws.data.default_locale,currency:ws.data.default_currency,timezone:ws.data.timezone};
+ const merge=(remote,local)=>{const map=new Map((remote||[]).map(x=>[x.id,x]));for(const x of (local||[]))if(!map.has(x.id))map.set(x.id,x);return [...map.values()]};
+ data.sites=merge(sites.data.map(s=>({id:s.id,name:s.name,type:s.business_type,language:s.locale||'en',description:s.description,status:s.status,slug:s.slug})),localCopy.sites);
+ data.products=merge(products.data.map(p=>({id:p.id,name:p.name,price:Number(p.price),currency:p.currency,category:p.category||'General',description:p.description})),localCopy.products);
+ data.orders=merge(orders.data.map(o=>({id:o.id,customer:o.customer_name,total:Number(o.total_amount),currency:o.currency,status:o.status,date:new Date(o.created_at).toLocaleDateString()})),localCopy.orders);
+ data.customers=merge(customers.data.map(x=>({id:x.id,name:x.name,contact:x.contact,notes:x.notes})),localCopy.customers);
+ data.media=merge(media.data.map(x=>({id:x.id,name:x.name,url:x.asset_url})),localCopy.media);
+ data.settings={...(localCopy.settings||{}),name:ws.data.name,country:ws.data.country_code||'',locale:ws.data.default_locale,currency:ws.data.default_currency,timezone:ws.data.timezone};
  localStorage.setItem(KEY,JSON.stringify(data));render();
 }
 async function syncCloudData(){
@@ -83,6 +85,7 @@ async function syncCloudData(){
   if(firstSite&&data.orders.length){const rows=data.orders.map(o=>({id:o.id,workspace_id:cloudWorkspaceId,site_id:firstSite,customer_name:o.customer,customer_phone:'not provided',customer_note:'Created from authenticated workspace',status:['new','confirmed','processing','completed','cancelled'].includes(o.status)?o.status:'new',total_amount:Number(o.total)||0,currency:o.currency||'USD'}));const r=await supabaseClient.from('orders').upsert(rows,{onConflict:'id'});if(r.error)throw r.error}
   if(data.customers.length){const rows=data.customers.map(x=>({id:x.id,workspace_id:cloudWorkspaceId,name:x.name,contact:x.contact||'',notes:x.notes||''}));const r=await supabaseClient.from('customer_contacts').upsert(rows,{onConflict:'id'});if(r.error)throw r.error}
   if(data.media.length){const rows=data.media.map(x=>({id:x.id,workspace_id:cloudWorkspaceId,name:x.name,asset_url:x.url}));const r=await supabaseClient.from('media_assets').upsert(rows,{onConflict:'id'});if(r.error)throw r.error}
+  if(data.settings?.name){const localeMap={'English':'en','O‘zbekcha':'uz','Русский':'ru','Español':'es','Français':'fr','Deutsch':'de','العربية':'ar','中文':'zh','日本語':'ja','Türkçe':'tr'};const update={name:data.settings.name,default_locale:localeMap[data.settings.locale]||data.settings.locale||'en',default_currency:data.settings.currency||'USD',timezone:data.settings.timezone||'UTC'};const r=await supabaseClient.from('workspaces').update(update).eq('id',cloudWorkspaceId);if(r.error)throw r.error}
   setCloudState('CLOUD SYNCED','Signed in as '+cloudSession.user.email+'. Your workspace records are syncing to Supabase.',true);
  }catch(e){setCloudState('SYNC ERROR',e.message||'Cloud sync failed. Check your database migrations and RLS policies.',true)}
  finally{cloudSyncBusy=false;if(cloudSyncQueued){cloudSyncQueued=false;syncCloudData()}}
