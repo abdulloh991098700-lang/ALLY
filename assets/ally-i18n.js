@@ -67,11 +67,12 @@
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(node => {
-      const original = node.nodeValue.trim();
+      const source = node.__allyOriginal || node.nodeValue;
+      const original = source.trim();
       if (!original) return;
-      if (!node.__allyOriginal) node.__allyOriginal = node.nodeValue;
-      const leading = node.nodeValue.match(/^\s*/)[0];
-      const trailing = node.nodeValue.match(/\s*$/)[0];
+      if (!node.__allyOriginal) node.__allyOriginal = source;
+      const leading = source.match(/^\\s*/)[0];
+      const trailing = source.match(/\\s*$/)[0];
       node.nodeValue = leading + translate(original, locale) + trailing;
     });
     document.querySelectorAll("[placeholder]").forEach(el => {
