@@ -4,6 +4,11 @@ ALLY is a growing digital platform for small businesses, creators and everyday u
 
 ## Current frontend
 
+### International interface — `assets/ally-i18n.js`
+- 16 selectable interface languages: English, Uzbek, Russian, Spanish, French, German, Portuguese, Arabic, Hindi, Chinese, Japanese, Korean, Turkish, Indonesian, Italian and Bengali
+- Language choice is saved in the current browser; Arabic enables right-to-left document direction
+- Shared translation layer is used by both the home page and ALLY Studio; English is the fallback for strings not yet translated
+
 ### ALLY Home — `index.html`
 - Word counter and case converter
 - JSON formatter and minifier
@@ -51,7 +56,8 @@ Telegram bot snippets are learning starters; they are not deployed or hosted bot
 4. Add hosted website publishing and custom domains.
 5. Add payment provider integrations and booking calendars.
 6. Expand the template marketplace and tested Telegram bot templates.
-7. Complete English, Uzbek and Russian interface translations, locale-aware formatting and accessibility.
+7. Expand translation coverage across every tool, template, form, error message and exported website; review each language with native speakers.
+8. Add more locales based on demand, locale-aware formatting, accessibility and regional testing.
 8. Expand supported countries, currencies, payment providers and verified custom domains after regional testing and legal review.
 
 ## Privacy and security
