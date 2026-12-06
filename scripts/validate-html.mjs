@@ -6,13 +6,13 @@ let failures = 0;
 
 for (const file of files) {
   const html = readFileSync(resolve(process.cwd(), file), "utf8");
-  const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
   let inlineCount = 0;
   for (const match of scripts) {
-    if (/\\bsrc\\s*=/.test(match[1])) continue;
+    if (/\bsrc\s*=/.test(match[1])) continue;
     inlineCount++;
     try {
-      // Compile only; never execute user-facing application code in CI.
+      // Compile only; never execute application code in CI.
       new Function(match[2]);
     } catch (error) {
       failures++;
@@ -23,8 +23,8 @@ for (const file of files) {
   if (!inlineCount) {
     failures++;
     console.error(file + ": no inline application script found");
-  } else if (failures === 0) {
-    console.log(file + ": " + inlineCount + " inline script(s) parsed");
+  } else {
+    console.log(file + ": " + inlineCount + " inline script(s) found");
   }
 }
 
