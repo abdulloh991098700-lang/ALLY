@@ -6,6 +6,8 @@ This folder contains the first database foundation for turning ALLY into a multi
 
 - `supabase/schema.sql`: PostgreSQL schema for profiles, workspaces, team membership, sites, products, orders and order items.
 - `supabase/migrations/002_global_readiness.sql`: adds locale, country, currency, timezone and custom-domain readiness fields.
+- `supabase/migrations/003_cloud_workspace.sql`: adds customer contacts, media URL metadata, product categories and authenticated order-management policies.
+- `supabase/functions/create-checkout/index.ts`: validates a public cart against published-site products and calculates order totals on the server before creating an unpaid order.
 - Row Level Security (RLS) policies to isolate each business workspace.
 - A Supabase Auth trigger that creates a profile and a private first workspace after signup.
 - `.env.example`: placeholders only; no real keys are stored here.
@@ -16,20 +18,30 @@ This folder contains the first database foundation for turning ALLY into a multi
 2. Open the project's SQL Editor.
 3. Copy the complete contents of `supabase/schema.sql` and run it.
 4. In Supabase Authentication settings, configure the allowed sign-in methods and your local / production redirect URLs.
-5. Copy `.env.example` to a local `.env.local` file and fill in the project URL and publishable/anon key from your Supabase project.
-6. Keep the service-role key server-only. Never put it in HTML, JavaScript shipped to browsers, or GitHub.
+5. Run `supabase/migrations/002_global_readiness.sql` and then `supabase/migrations/003_cloud_workspace.sql` in the SQL Editor.
+6. Copy `assets/ally-config.js` and fill in your Supabase Project URL and publishable/anon key. The browser key is public; RLS is mandatory.
+7. Configure the same URL and server-only service-role key for the Edge Function environment. Never put the service-role key in browser code or GitHub.
+8. Deploy the checkout function with `supabase functions deploy create-checkout` after configuring the Edge Function secrets.
 
 ## Global readiness migration
 
 After running `supabase/schema.sql`, run `supabase/migrations/002_global_readiness.sql` in the SQL Editor. It adds international settings to profiles, workspaces and sites. Existing product/order currency fields are preserved. See [Global Product Foundation](../docs/GLOBAL_PRODUCT_FOUNDATION.md) for the international product rules and launch sequence.
 
-## Important status
+## Current integration status
 
-This is a database foundation, not a completed login or checkout integration. The public website and Studio do not connect to Supabase yet. Customer order creation is deliberately closed until a server-side endpoint validates products, prices and spam protection. Never trust totals or product prices sent by a browser.
+- `workspace.html` now contains Supabase email/password signup, sign-in, sign-out, workspace loading and cloud upsert sync for websites, products, orders, customer contacts and media URL records.
+- `assets/ally-config.js` is a placeholder configuration file. Cloud login cannot work until you enter your own Supabase Project URL and publishable key and run all three SQL files.
+- The checkout Edge Function validates that the site is published, checks that products belong to that site and are available, and calculates prices on the server. It creates an unpaid order only; no payment provider, notifications, rate-limit service or storefront checkout UI is connected yet.
+- Actual binary media upload still needs a Supabase Storage bucket and upload policies. Current media sync stores URLs only.
+- The Studio website editor and public websites are not yet fully cloud-backed. The workspace prototype syncs records when signed in, but local deletions are not yet reconciled to the cloud.
 
-## Next implementation steps
+Never trust totals or product prices sent by a browser. Never expose the service-role key.
 
-1. Connect the frontend to Supabase Auth (signup, login, logout and session handling).
-2. Build a workspace dashboard for site and product CRUD.
-3. Add a secure server-side checkout endpoint and order notifications.
-4. Add publishing, custom domains and deployment status.
+## Remaining production steps
+
+1. Add and verify your Supabase project credentials in `assets/ally-config.js` and run the migrations.
+2. Connect Studio and published storefront pages to the same authenticated cloud site records.
+3. Add secure file uploads with Storage policies.
+4. Add payment-provider integration, rate limiting, order notifications and privacy/consent flows.
+5. Add server-side team invitations and role management.
+6. Connect hosting deployments, custom-domain DNS verification and HTTPS.
