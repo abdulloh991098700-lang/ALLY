@@ -26,7 +26,7 @@
 Premium Hoodie | 250000
 Everyday Cap | 80000</textarea><div class="hint">Format: Name | Price or short description. Add one item per line.</div>
 <label class="field" for="abouttext">About your business</label><textarea class="area" id="abouttext">Welcome! We are happy to help you find what you need. Contact us for details and orders.</textarea>
-<div class="actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn primary" id="download">⬇ Download my website</button><button class="btn" id="save">Save draft on this device</button><button class="btn good" id="saveCloud">☁ Save to ALLY Cloud</button><button class="btn" id="reset">Reset</button></div>
+<div class="actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn primary" id="download">⬇ Download my website</button><button class="btn" id="save">Save draft on this device</button><button class="btn good" id="saveCloud">☁ Save to ALLY Cloud</button><button class="btn" id="publishCloud">Publish / unpublish</button><a class="btn hidden" id="publicSiteLink" target="_blank" rel="noopener">Open public website ↗</a><button class="btn" id="reset">Reset</button></div>
 <div class="note">Your draft is saved only in this browser when you press “Save draft”. The download creates a standalone HTML website. This first version does not include online payments, order databases or a hosted admin panel.</div>
 </div>
 <div><div style="display:flex;align-items:center;justify-content:space-between;margin:0 0 9px"><strong>Live preview</strong><span style="color:#9ca9c2;font-size:11px">Preview only</span></div><div class="preview" id="preview"></div><p class="hint">This preview updates as you edit your details. The downloaded site can be uploaded to a static hosting service.</p></div></div>
@@ -180,7 +180,7 @@ $$('[data-template]').forEach(b=>b.addEventListener('click',()=>{template=b.data
 ['bizname','tagline','abouttext','entries','phone','tg','address','accent'].forEach(id=>$('#'+id).addEventListener('input',preview));
 $('#download').addEventListener('click',()=>{let blob=new Blob([exported()],{type:'text/html'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(val('bizname')||'my-business').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html';a.click();URL.revokeObjectURL(url)});
 
-let studioClient=null,studioSession=null,studioWorkspaceId=null,studioSiteId=localStorage.getItem('ally-studio-cloud-site-id')||null;
+let studioClient=null,studioSession=null,studioWorkspaceId=null,studioSiteId=localStorage.getItem('ally-studio-cloud-site-id')||null,studioSiteStatus='draft';
 function studioState(label,message,connected=false){$('#studioCloudState').textContent=label;$('#studioCloudMessage').textContent=message;$('#studioSignOut').hidden=!connected;$('#studioCloudLogin button[type="submit"]').disabled=connected}
 async function studioInit(){
  const cfg=window.ALLY_SUPABASE_CONFIG||{};
@@ -205,7 +205,7 @@ async function studioSaveCloud(){
  if(!studioSession||!studioWorkspaceId)return studioState('SIGN IN REQUIRED','Sign in before saving to the cloud.');
  const name=val('bizname')||'My Business',siteId=studioSiteId||crypto.randomUUID(),slug=name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,42)+'-'+siteId.slice(0,6);
  const content={template};['bizname','tagline','owner','phone','tg','address','accent','entries','abouttext'].forEach(id=>content[id]=$('#'+id).value);
- const {error}=await studioClient.from('sites').upsert({id:siteId,workspace_id:studioWorkspaceId,name,slug,business_type:template,description:val('tagline'),content,status:'draft',locale:'en',currency:'UZS',timezone:'UTC'},{onConflict:'id'});
+ const {error}=await studioClient.from('sites').upsert({id:siteId,workspace_id:studioWorkspaceId,name,slug,business_type:template,description:val('tagline'),content,status:studioSiteStatus,locale:'en',currency:'UZS',timezone:'UTC'},{onConflict:'id'});
  if(error)throw error;
  let ids={};try{ids=JSON.parse(localStorage.getItem('ally-studio-product-ids-'+siteId)||'{}')}catch{}
  const productRows=entries().map(item=>{const productId=ids[item.name]||crypto.randomUUID();ids[item.name]=productId;const priceMatch=item.detail.match(/[0-9]+(?:[.,][0-9]+)?/);return {id:productId,workspace_id:studioWorkspaceId,site_id:siteId,name:item.name,description:item.detail,category:'General',price:priceMatch?Number(priceMatch[0].replace(',','.')):0,currency:'UZS',is_available:true}});
@@ -215,14 +215,17 @@ async function studioSaveCloud(){
 async function studioOpenCloudSite(){
  const id=$('#studioCloudSites').value;if(!id)return studioState('CHOOSE A SITE','Select a website from your cloud list.');
  const {data,error}=await studioClient.from('sites').select('*').eq('id',id).single();if(error)throw error;
- const d=data.content||{};template=data.business_type||'shop';['bizname','tagline','owner','phone','tg','address','accent','entries','abouttext'].forEach(k=>{if(d[k]!==undefined&&$('#'+k))$('#'+k).value=d[k]});
- $$('[data-template]').forEach(b=>b.classList.toggle('sel',b.dataset.template===template));studioSiteId=id;localStorage.setItem('ally-studio-cloud-site-id',id);preview();studioState('CLOUD PROJECT OPEN','Loaded “'+data.name+'” from your ALLY workspace.',true);
+ const d=data.content||{};studioSiteStatus=data.status||'draft';template=data.business_type||'shop';['bizname','tagline','owner','phone','tg','address','accent','entries','abouttext'].forEach(k=>{if(d[k]!==undefined&&$('#'+k))$('#'+k).value=d[k]});
+ $$('[data-template]').forEach(b=>b.classList.toggle('sel',b.dataset.template===template));studioSiteId=id;localStorage.setItem('ally-studio-cloud-site-id',id);$('#publicSiteLink').href='site.html?id='+encodeURIComponent(id);$('#publicSiteLink').classList.toggle('hidden',studioSiteStatus!=='published');preview();studioState('CLOUD PROJECT OPEN','Loaded “'+data.name+'” from your ALLY workspace.',true);
 }
 $('#studioCloudLogin').addEventListener('submit',async e=>{e.preventDefault();if(!studioClient)return studioState('NOT CONFIGURED','Configure Supabase first.');const {data,error}=await studioClient.auth.signInWithPassword({email:$('#studioEmail').value.trim(),password:$('#studioPassword').value});if(error)return studioState('SIGN IN ERROR',error.message);studioSession=data.session;try{await studioConnectWorkspace()}catch(err){studioState('WORKSPACE ERROR',err.message,true)}});
 $('#studioSignOut').addEventListener('click',async()=>{const {error}=await studioClient.auth.signOut();if(error)return studioState('SIGN OUT ERROR',error.message);studioSession=null;studioWorkspaceId=null;studioState('SIGNED OUT','Sign in to save and open cloud websites.')});
 $('#studioRefreshSites').addEventListener('click',()=>studioRefreshSites().catch(e=>studioState('ERROR',e.message,true)));
 $('#studioLoadSite').addEventListener('click',()=>studioOpenCloudSite().catch(e=>studioState('LOAD ERROR',e.message,true)));
 $('#saveCloud').addEventListener('click',()=>studioSaveCloud().catch(e=>studioState('SAVE ERROR',e.message,!!studioSession)));
+
+$('#publishCloud').addEventListener('click',async()=>{if(!studioSession||!studioWorkspaceId)return studioState('SIGN IN REQUIRED','Sign in before publishing.');try{if(!studioSiteId)await studioSaveCloud();const next=studioSiteStatus==='published'?'draft':'published';const {error}=await studioClient.from('sites').update({status:next}).eq('id',studioSiteId).eq('workspace_id',studioWorkspaceId);if(error)throw error;studioSiteStatus=next;await studioRefreshSites();$('#studioCloudSites').value=studioSiteId;$('#publicSiteLink').href='site.html?id='+encodeURIComponent(studioSiteId);$('#publicSiteLink').classList.toggle('hidden',next!=='published');studioState(next==='published'?'PUBLISHED':'UNPUBLISHED',next==='published'?'Your website is now publicly readable at site.html?id='+studioSiteId+'. The hosting site must be deployed for this link to work.':'Your website is now a private draft.',true)}catch(e){studioState('PUBLISH ERROR',e.message,true)}});
+
 
 $('#save').addEventListener('click',()=>{let data={template};['bizname','tagline','owner','phone','tg','address','accent','entries','abouttext'].forEach(id=>data[id]=$('#'+id).value);localStorage.setItem('ally-business-draft',JSON.stringify(data));$('#save').textContent='Saved ✓';setTimeout(()=>$('#save').textContent='Save draft on this device',1600)});
 $('#reset').addEventListener('click',()=>{if(confirm('Reset the current website details?')){localStorage.removeItem('ally-business-draft');location.reload()}});
