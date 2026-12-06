@@ -74,6 +74,7 @@ async function loadCloudData(){
  data.media=merge(media.data.map(x=>({id:x.id,name:x.name,url:x.asset_url})),localCopy.media);
  data.settings={...(localCopy.settings||{}),name:ws.data.name,country:ws.data.country_code||'',locale:ws.data.default_locale,currency:ws.data.default_currency,timezone:ws.data.timezone};
  localStorage.setItem(KEY,JSON.stringify(data));render();
+ await syncCloudData(); // Import browser-only drafts into the signed-in cloud workspace.
 }
 async function syncCloudData(){
  if(cloudSyncBusy){cloudSyncQueued=true;return}cloudSyncBusy=true;
