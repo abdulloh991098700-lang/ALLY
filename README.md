@@ -26,6 +26,26 @@ ALLY is a growing digital platform for small businesses, creators and everyday u
 - Export a standalone HTML storefront
 - Telegram bot starter code library (Python and Node.js examples)
 
+## Expanded ALLY Workspace prototype
+
+The workspace now includes local browser-based modules for:
+- Website project list, draft/published status labels and search
+- Product and service catalogue management
+- Demo order records and order-status updates
+- Customer contact list
+- Workspace activity overview (not real visitor analytics)
+- Media URL library
+- AI website brief generator (local rule-based demo, not a connected AI model)
+- Template categories and planned App Store integrations
+- Workspace regional preferences
+- SEO content checklist
+- Contact-form preview and copyable HTML starter
+- Website readiness checklist
+- Custom-domain format validation and launch checklist
+- Team role planning
+
+Open [workspace.html](workspace.html) from the home page. These modules are a frontend prototype and store data in the current browser's local storage. They are not multi-user cloud features. No real AI generation, invitations, file uploads, public form submission, DNS verification, hosting deployment, payments or visitor tracking is active until the relevant secure services are connected.
+
 ## Backend foundation — `backend/`
 
 The backend foundation now includes:
