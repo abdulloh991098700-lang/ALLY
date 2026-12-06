@@ -111,22 +111,30 @@
     });
     apply(saved);
     // Re-translate text inserted later by the tool dialogs and website preview.
-    const observer = new MutationObserver(() => {
-      if (observer.busy) return;
-      observer.busy = true;
+    const observer = new MutationObserver(records => {
       const locale = document.querySelector(".ally-language")?.value || saved;
-      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      const nodes = [];
-      while (walker.nextNode()) nodes.push(walker.currentNode);
-      nodes.forEach(node => {
-        const original = node.__allyOriginal || node.nodeValue;
-        const trimmed = original.trim();
-        if (!trimmed) return;
-        node.__allyOriginal = original;
-        const lead = original.match(/^\s*/)[0], tail = original.match(/\s*$/)[0];
-        node.nodeValue = lead + translate(trimmed, locale) + tail;
-      });
-      observer.busy = false;
+      const translateTree = root => {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(node => {
+          const source = node.__allyOriginal || node.nodeValue;
+          const trimmed = source.trim();
+          if (!trimmed) return;
+          if (!node.__allyOriginal) node.__allyOriginal = source;
+          const lead = source.match(/^\\s*/)[0], tail = source.match(/\\s*$/)[0];
+          node.nodeValue = lead + translate(trimmed, locale) + tail;
+        });
+      };
+      records.forEach(record => record.addedNodes.forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const source = node.nodeValue, trimmed = source.trim();
+          if (trimmed) {
+            node.__allyOriginal = source;
+            node.nodeValue = source.replace(trimmed, translate(trimmed, locale));
+          }
+        } else if (node.nodeType === Node.ELEMENT_NODE) translateTree(node);
+      }));
     });
     observer.observe(document.body,{childList:true,subtree:true});
   }
