@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-const files = ["index.html", "studio.html", "workspace.html"];
+const files = ["index.html", "studio.html", "workspace.html", "site.html"];
 let failures = 0;
 
 for (const file of files) {
