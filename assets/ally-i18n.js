@@ -71,8 +71,8 @@
       const original = source.trim();
       if (!original) return;
       if (!node.__allyOriginal) node.__allyOriginal = source;
-      const leading = source.match(/^\\s*/)[0];
-      const trailing = source.match(/\\s*$/)[0];
+      const leading = source.match(/^\s*/)[0];
+      const trailing = source.match(/\s*$/)[0];
       node.nodeValue = leading + translate(original, locale) + trailing;
     });
     document.querySelectorAll("[placeholder]").forEach(el => {
@@ -123,7 +123,7 @@
           const trimmed = source.trim();
           if (!trimmed) return;
           if (!node.__allyOriginal) node.__allyOriginal = source;
-          const lead = source.match(/^\\s*/)[0], tail = source.match(/\\s*$/)[0];
+          const lead = source.match(/^\s*/)[0], tail = source.match(/\s*$/)[0];
           node.nodeValue = lead + translate(trimmed, locale) + tail;
         });
       };
