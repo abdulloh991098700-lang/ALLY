@@ -1,7 +1,6 @@
 // ALLY public browser configuration.
-// Replace these two placeholders with your Supabase project's Project URL and publishable (anon) key.
-// These are public client values; NEVER put a service_role key in this file.
+// These values are safe to expose in the browser. Never put a service_role key here.
 window.ALLY_SUPABASE_CONFIG = {
-  url: "https://YOUR_PROJECT_ID.supabase.co",
-  anonKey: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
+  url: "https://oyepvpoyyyrvyyfpndyy.supabase.co",
+  anonKey: "sb_publishable_q70UQT5KhsSL-pGSNBIyLA_PQXwv8Ri"
 };
