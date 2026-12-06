@@ -19,17 +19,35 @@ This folder contains the first database foundation for turning ALLY into a multi
 3. Copy the complete contents of `supabase/schema.sql` and run it.
 4. In Supabase Authentication settings, configure the allowed sign-in methods and your local / production redirect URLs.
 5. Run `supabase/migrations/002_global_readiness.sql` and then `supabase/migrations/003_cloud_workspace.sql` in the SQL Editor.
-6. Copy `assets/ally-config.js` and fill in your Supabase Project URL and publishable/anon key. The browser key is public; RLS is mandatory.
+6. Edit the existing `assets/ally-config.js` file and fill in your Supabase Project URL and publishable/anon key. The browser key is public; RLS is mandatory.
 7. Configure the same URL and server-only service-role key for the Edge Function environment. Never put the service-role key in browser code or GitHub.
-8. Deploy the checkout function with `supabase functions deploy create-checkout` after configuring the Edge Function secrets.
+8. From the `backend` directory, link your Supabase project with `supabase link --project-ref YOUR_PROJECT_REF`, then deploy with `supabase functions deploy create-checkout`.
 
 ## Global readiness migration
 
 After running `supabase/schema.sql`, run `supabase/migrations/002_global_readiness.sql` in the SQL Editor. It adds international settings to profiles, workspaces and sites. Existing product/order currency fields are preserved. See [Global Product Foundation](../docs/GLOBAL_PRODUCT_FOUNDATION.md) for the international product rules and launch sequence.
 
+
+### Checkout Edge Function request
+
+Send a JSON `POST` request to the deployed `create-checkout` function with:
+```json
+{
+  "site_id": "published-site-uuid",
+  "customer_name": "Customer",
+  "customer_phone": "+998...",
+  "customer_note": "",
+  "website": "",
+  "items": [
+    { "product_id": "available-product-uuid", "quantity": 2 }
+  ]
+}
+```
+The function re-reads product prices from the database and creates an unpaid order. The `website` field is a honeypot and must remain an empty string. Do not send a client-calculated total.
+
 ## Current integration status
 
-- `workspace.html` now contains Supabase email/password signup, sign-in, sign-out, workspace loading and cloud upsert sync for websites, products, orders, customer contacts and media URL records.
+- `workspace.html` now contains Supabase email/password signup, sign-in, sign-out, workspace loading and cloud upsert sync for websites, products, orders, customer contacts and media URL records. Existing local drafts are imported when the user signs in.
 - `assets/ally-config.js` is a placeholder configuration file. Cloud login cannot work until you enter your own Supabase Project URL and publishable key and run all three SQL files.
 - The checkout Edge Function validates that the site is published, checks that products belong to that site and are available, and calculates prices on the server. It creates an unpaid order only; no payment provider, notifications, rate-limit service or storefront checkout UI is connected yet.
 - Actual binary media upload still needs a Supabase Storage bucket and upload policies. Current media sync stores URLs only.
