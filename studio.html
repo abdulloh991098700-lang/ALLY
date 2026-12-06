@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b14"><title>ALLY Studio — Build your business online</title>
+<style>
+:root{color-scheme:dark;--bg:#090b14;--panel:#12182a;--line:#2a3450;--text:#f4f6ff;--muted:#a2adc5;--purple:#8b5cf6;--blue:#4388f5;--green:#55d6a1}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#29205a66,transparent 35%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,Arial}button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1250px;margin:auto;padding:0 22px}.top{height:70px;border-bottom:1px solid #ffffff15;display:flex;align-items:center;justify-content:space-between}.brand{font-size:21px;font-weight:900;letter-spacing:2px}.brand b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--blue));margin-right:8px}.back{color:#c4b6ff;text-decoration:none}.hero{padding:46px 0 28px}.pill{display:inline-block;border:1px solid #8b5cf655;background:#8b5cf61a;color:#cbbcff;border-radius:50px;padding:6px 11px;font-size:11px;font-weight:800;letter-spacing:.7px}.hero h1{font-size:clamp(32px,5vw,54px);letter-spacing:-2px;line-height:1.08;margin:16px 0 10px}.grad{background:linear-gradient(90deg,#c3a8ff,#69aaff,#63dbe3);color:transparent;background-clip:text}.hero p{color:var(--muted);max-width:720px;margin:0}.navtabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:20px}.navtab,.btn{border:1px solid var(--line);background:#151c30;color:#c8d2e9;padding:10px 15px;border-radius:10px}.navtab.active{background:#7149dd38;border-color:#956fff;color:white}.btn.primary{border:0;background:linear-gradient(100deg,#8956ee,#397fea);color:white;font-weight:750}.btn.good{background:#15392f;border-color:#28694e;color:#a5f1cf}.btn.small{padding:7px 10px;font-size:12px}.panel{background:linear-gradient(145deg,#151c30,#101626);border:1px solid var(--line);border-radius:17px;padding:20px;margin-bottom:20px}.panel h2{font-size:20px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 18px}.layout{display:grid;grid-template-columns: minmax(310px,.85fr) minmax(350px,1.15fr);gap:18px;align-items:start}.field{display:block;color:#b9c5dd;font-size:12px;font-weight:650;margin:13px 0 6px}.input,.area,.select{width:100%;border:1px solid #34405e;border-radius:10px;background:#0b1120;color:white;padding:11px 12px;outline:none}.input:focus,.area:focus,.select:focus{border-color:#9872ff}.area{min-height:90px;resize:vertical}.hint{font-size:11px;color:#8290ac;margin-top:5px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.templates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.template{border:1px solid var(--line);background:#0e1526;border-radius:13px;padding:13px;text-align:left;color:white}.template.sel{border-color:#9872ff;background:#211b3b}.emoji{font-size:25px}.template strong{display:block;margin:6px 0 2px}.template small{color:var(--muted)}.preview{background:#f7f7fb;color:#202437;border-radius:14px;overflow:hidden;min-height:500px;box-shadow:0 18px 55px #0005}.previewbar{padding:12px 15px;background:#e9ebf4;color:#4c5267;font-size:11px;display:flex;justify-content:space-between}.sitehero{padding:34px 25px;text-align:center;background:linear-gradient(135deg,#f1eaff,#e7f1ff)}.sitehero h2{font-size:30px;margin:8px 0;color:#202437}.sitehero p{color:#626a80;margin:0}.sitebtn{display:inline-block;margin-top:15px;background:#6d4ce5;color:white;padding:10px 17px;border-radius:9px;font-weight:700}.sitebody{padding:20px}.sitebody h3{margin:0 0 12px}.items{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.item{border:1px solid #e1e4ed;border-radius:10px;padding:12px;background:white}.item strong{display:block}.item span{color:#687188;font-size:12px}.price{color:#6847dc!important;font-weight:800;margin-top:6px}.sitefoot{padding:15px;text-align:center;background:#202437;color:#e6e9f3;font-size:11px}.note{background:#172b29;border:1px solid #285748;color:#b2ecd5;border-radius:11px;padding:12px;font-size:12px;margin-top:14px}.codegrid{display:grid;grid-template-columns:260px 1fr;gap:16px}.codeitem{display:block;width:100%;text-align:left;background:#0d1424;color:#dce4f7;border:1px solid var(--line);padding:12px;border-radius:10px;margin:7px 0}.codeitem.active{border-color:#8b5cf6;background:#211a3a}.codebox{background:#080d18;border:1px solid #29334d;border-radius:12px;overflow:hidden}.codehead{padding:10px 13px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #29334d;color:#aebbd4;font-size:12px}pre{margin:0;padding:16px;overflow:auto;max-height:460px;color:#c9dcff;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}.warn{background:#352b17;border:1px solid #65512a;color:#f5dfaa;border-radius:10px;padding:12px;font-size:12px;margin:12px 0}.hidden{display:none!important}.footer{padding:25px 0;color:#75819b;font-size:11px;border-top:1px solid #ffffff14;margin-top:30px}@media(max-width:850px){.layout{grid-template-columns:1fr}.codegrid{grid-template-columns:1fr}.templates{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.shell{padding:0 13px}.row{grid-template-columns:1fr}.templates{grid-template-columns:1fr 1fr}.hero{padding-top:30px}.preview{min-height:420px}.sitehero h2{font-size:24px}}
+</style></head><body><header class="top"><div class="shell" style="display:flex;width:100%;align-items:center;justify-content:space-between"><div class="brand"><b>✦</b>ALLY <span style="font-size:11px;color:#9ba8c3;font-weight:500;letter-spacing:0">STUDIO</span></div><a class="back" href="index.html">← Back to ALLY</a></div></header>
+<main class="shell"><section class="hero"><span class="pill">CREATE • CUSTOMIZE • LAUNCH</span><h1>Your business deserves<br><span class="grad">its own website.</span></h1><p>Build a starter website for a shop, cafe, barber or service business. Preview it live, add your own details and download the website files. Explore ready-to-customize Telegram bot starter code too.</p></section>
+<div class="navtabs"><button class="navtab active" data-view="builder">🌐 Website Builder</button><button class="navtab" data-view="bots">🤖 Telegram Bot Library</button><button class="navtab" data-view="guide">🚀 Launch Guide</button></div>
+<section id="builder">
+<div class="panel"><h2>1. Choose a business template</h2><p class="sub">Start with a layout that matches your business.</p><div class="templates">
+<button class="template sel" data-template="shop"><span class="emoji">🛍️</span><strong>Online Shop</strong><small>Products and prices</small></button>
+<button class="template" data-template="cafe"><span class="emoji">☕</span><strong>Cafe / Restaurant</strong><small>Menu and contact</small></button>
+<button class="template" data-template="barber"><span class="emoji">💈</span><strong>Barber / Salon</strong><small>Services and booking link</small></button>
+<button class="template" data-template="portfolio"><span class="emoji">🎨</span><strong>Portfolio</strong><small>Your work and profile</small></button>
+<button class="template" data-template="services"><span class="emoji">🧰</span><strong>Local Services</strong><small>Services and contact</small></button>
+<button class="template" data-template="course"><span class="emoji">📚</span><strong>Course / Tutor</strong><small>Lessons and enrollment</small></button>
+</div></div>
+<div class="layout"><div class="panel"><h2>2. Customize your website</h2><p class="sub">Change the information and watch the preview update.</p>
+<label class="field" for="bizname">Business name</label><input class="input" id="bizname" value="ALLY Store" maxlength="55">
+<label class="field" for="tagline">Short description</label><input class="input" id="tagline" value="Find something you will love." maxlength="110">
+<div class="row"><div><label class="field" for="owner">Contact name (optional)</label><input class="input" id="owner" placeholder="Your name"></div><div><label class="field" for="phone">Phone / WhatsApp</label><input class="input" id="phone" placeholder="+998 90 123 45 67"></div></div>
+<label class="field" for="tg">Telegram username or link</label><input class="input" id="tg" placeholder="@yourusername or https://t.me/...">
+<label class="field" for="address">Address / location</label><input class="input" id="address" placeholder="Your city or address">
+<label class="field" for="accent">Brand color</label><input class="input" id="accent" type="color" value="#7048e8" style="height:43px;padding:5px">
+<label class="field" for="entries">Your products / services (one per line)</label><textarea class="area" id="entries">Classic T-shirt | 120000
+Premium Hoodie | 250000
+Everyday Cap | 80000</textarea><div class="hint">Format: Name | Price or short description. Add one item per line.</div>
+<label class="field" for="abouttext">About your business</label><textarea class="area" id="abouttext">Welcome! We are happy to help you find what you need. Contact us for details and orders.</textarea>
+<div class="actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn primary" id="download">⬇ Download my website</button><button class="btn" id="save">Save draft on this device</button><button class="btn" id="reset">Reset</button></div>
+<div class="note">Your draft is saved only in this browser when you press “Save draft”. The download creates a standalone HTML website. This first version does not include online payments, order databases or a hosted admin panel.</div>
+</div>
+<div><div style="display:flex;align-items:center;justify-content:space-between;margin:0 0 9px"><strong>Live preview</strong><span style="color:#9ca9c2;font-size:11px">Preview only</span></div><div class="preview" id="preview"></div><p class="hint">This preview updates as you edit your details. The downloaded site can be uploaded to a static hosting service.</p></div></div>
+</section>
+<section id="bots" class="hidden"><div class="panel"><h2>Telegram Bot Starter Library</h2><p class="sub">Copy starter examples to learn and build your own bot. Never share your bot token publicly.</p><div class="warn">Security: these are starter code examples, not hosted bots. Keep your token in an environment variable, never paste it into public GitHub code. Test with your own bot before using it for a real business.</div><div class="codegrid"><div><button class="codeitem active" data-code="shop">🛍️ Shop menu bot · Python</button><button class="codeitem" data-code="cafe">☕ Cafe order bot · Python</button><button class="codeitem" data-code="booking">💈 Appointment bot · Python</button><button class="codeitem" data-code="faq">💬 FAQ bot · Python</button><button class="codeitem" data-code="telegraf">⚡ Basic bot · Node.js</button></div><div class="codebox"><div class="codehead"><span id="codetitle">Shop menu bot · Python</span><button class="btn small" id="copycode">Copy code</button></div><pre><code id="code"></code></pre></div></div><div class="note">Python examples use the python-telegram-bot package. Install with: <code>pip install python-telegram-bot</code>. Node example uses Telegraf: <code>npm install telegraf</code>.</div></div></section>
+<section id="guide" class="hidden"><div class="panel"><h2>How to put your website online</h2><p class="sub">A simple path from your downloaded file to a public website.</p><ol style="color:#d7e0f3;line-height:2"><li>Finish the details in Website Builder and click <b>Download my website</b>.</li><li>Open the downloaded HTML file on your computer and check it.</li><li>Upload it to a static hosting service such as Netlify or GitHub Pages.</li><li>Connect a domain name if you own one (optional).</li><li>Share your website link with customers.</li></ol><div class="warn">Important: this starter website is a digital storefront. It does not yet process payments, securely store customer orders, manage stock, or provide an online booking calendar. Those require a backend and proper security setup.</div><h2 style="margin-top:22px">What a full business platform will need next</h2><div class="row"><div class="item" style="background:#0d1424;border:1px solid var(--line);padding:14px;border-radius:10px"><b>Customer accounts</b><p class="hint">Sign up, log in and manage multiple sites.</p></div><div class="item" style="background:#0d1424;border:1px solid var(--line);padding:14px;border-radius:10px"><b>Real order management</b><p class="hint">Secure database, order status and owner dashboard.</p></div><div class="item" style="background:#0d1424;border:1px solid var(--line);padding:14px;border-radius:10px"><b>Payments</b><p class="hint">Trusted payment provider integration and receipts.</p></div><div class="item" style="background:#0d1424;border:1px solid var(--line);padding:14px;border-radius:10px"><b>Booking calendar</b><p class="hint">Available times, confirmations and reminders.</p></div></div></div></section>
+<footer class="footer">ALLY Studio · Build useful things for real people. · Your information stays in this browser unless you choose to publish it.</footer></main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);let template='shop';
+const examples={
+shop:{title:'Shop menu bot · Python',code:`import os
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ContextTypes
+
+TOKEN = os.environ["BOT_TOKEN"]
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    keyboard = [[InlineKeyboardButton("🛍 View catalog", callback_data="catalog")],
+                [InlineKeyboardButton("📞 Contact us", callback_data="contact")]]
+    await update.message.reply_text(
+        "Welcome to our shop! Choose an option:",
+        reply_markup=InlineKeyboardMarkup(keyboard)
+    )
+
+async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    query = update.callback_query
+    await query.answer()
+    if query.data == "catalog":
+        await query.edit_message_text("Our catalog: T-shirt, Hoodie, Cap. Message us to order.")
+    elif query.data == "contact":
+        await query.edit_message_text("Contact: @your_shop_username")
+
+app = Application.builder().token(TOKEN).build()
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CallbackQueryHandler(buttons))
+app.run_polling()`},
+cafe:{title:'Cafe order bot · Python',code:`import os
+from telegram import Update, ReplyKeyboardMarkup
+from telegram.ext import Application, CommandHandler, MessageHandler, ContextTypes, filters
+
+TOKEN = os.environ["BOT_TOKEN"]
+menu = ReplyKeyboardMarkup([["☕ Coffee", "🍵 Tea"], ["🥐 Croissant", "🥪 Sandwich"]],
+                           resize_keyboard=True)
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "Welcome! Choose an item to see the demo order flow.", reply_markup=menu
+    )
+
+async def order(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    item = update.message.text
+    await update.message.reply_text(
+        f"You selected: {item}. This is a demo. Please contact the cafe to confirm availability and price."
+    )
+
+app = Application.builder().token(TOKEN).build()
+app.add_handler(CommandHandler("start", start))
+app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, order))
+app.run_polling()`},
+booking:{title:'Appointment bot · Python',code:`import os
+from telegram import Update
+from telegram.ext import Application, CommandHandler, MessageHandler, ContextTypes, filters
+
+TOKEN = os.environ["BOT_TOKEN"]
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "Hello! To request an appointment, send: service, preferred date and time. "
+        "Example: Haircut, Friday, 15:00. This demo does not reserve a real slot."
+    )
+
+async def request_booking(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    request = update.message.text
+    # Demo only: send this request to the business owner or a secure booking system.
+    await update.message.reply_text(
+        "Your request was received in this demo: " + request +
+        "\\nThe business must confirm the appointment separately."
+    )
+
+app = Application.builder().token(TOKEN).build()
+app.add_handler(CommandHandler("start", start))
+app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, request_booking))
+app.run_polling()`},
+faq:{title:'FAQ bot · Python',code:`import os
+from telegram import Update
+from telegram.ext import Application, CommandHandler, MessageHandler, ContextTypes, filters
+
+TOKEN = os.environ["BOT_TOKEN"]
+ANSWERS = {
+    "hours": "We are open Monday-Saturday. Contact us for today's hours.",
+    "delivery": "Ask our team about delivery options in your area.",
+    "price": "Please tell us which product or service you are interested in."
+}
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "Ask about hours, delivery or price. Type /help for topics."
+    )
+
+async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("Topics: hours, delivery, price")
+
+async def reply(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    question = update.message.text.lower()
+    answer = next((v for k, v in ANSWERS.items() if k in question),
+                  "I don't know that yet. Please contact a team member.")
+    await update.message.reply_text(answer)
+
+app = Application.builder().token(TOKEN).build()
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("help", help_command))
+app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, reply))
+app.run_polling()`},
+telegraf:{title:'Basic Telegram bot · Node.js',code:`const { Telegraf } = require('telegraf');
+
+const bot = new Telegraf(process.env.BOT_TOKEN);
+
+bot.start((ctx) => ctx.reply(
+  'Hello! Welcome to my bot.',
+  {
+    reply_markup: {
+      keyboard: [['🛍 Catalog'], ['📞 Contact']],
+      resize_keyboard: true
+    }
+  }
+));
+
+bot.hears('🛍 Catalog', (ctx) =>
+  ctx.reply('Your catalog goes here. Add your products and prices.')
+);
+
+bot.hears('📞 Contact', (ctx) =>
+  ctx.reply('Contact the business: @your_username')
+);
+
+bot.launch();
+process.once('SIGINT', () => bot.stop('SIGINT'));
+process.once('SIGTERM', () => bot.stop('SIGTERM'));
+
+// Set BOT_TOKEN as an environment variable before running.`}
+};
+function val(id){return $('#'+id).value.trim()}
+function entries(){return val('entries').split(/\n/).map(line=>line.trim()).filter(Boolean).map(line=>{let p=line.split('|');return {name:p[0].trim(),detail:(p[1]||'').trim()}})}
+function preview(){let name=val('bizname')||'Your Business',tag=val('tagline'),about=val('abouttext'),color=val('accent'),items=entries(),phone=val('phone'),tg=val('tg'),addr=val('address');let labels={shop:'Our products',cafe:'Our menu',barber:'Our services',portfolio:'Featured work',services:'What we do',course:'Our courses'};let btnText=template==='barber'?'Request an appointment':template==='cafe'?'Contact to order':'Contact us';let cards=items.map(i=>'<div class="item"><strong>'+esc(i.name)+'</strong><span>'+esc(i.detail)+'</span></div>').join('');let contact=(phone?'<div>☎ '+esc(phone)+'</div>':'')+(tg?'<div>✈ '+esc(tg)+'</div>':'')+(addr?'<div>⌖ '+esc(addr)+'</div>':'');$('#preview').innerHTML='<div class="previewbar"><span>● ● ● &nbsp; '+esc(name)+'.site</span><span>LIVE PREVIEW</span></div><div class="sitehero" style="background:linear-gradient(135deg,#f1eaff,#e7f1ff)"><div style="font-size:11px;letter-spacing:2px;color:'+color+';font-weight:800">WELCOME</div><h2>'+esc(name)+'</h2><p>'+esc(tag)+'</p><span class="sitebtn" style="background:'+color+'">'+btnText+'</span></div><div class="sitebody"><h3>'+labels[template]+'</h3><div class="items">'+(cards||'<div class="item">Add your first item in the editor.</div>')+'</div><h3 style="margin-top:22px">About us</h3><p style="color:#697187">'+esc(about)+'</p><h3 style="margin-top:20px">Contact</h3><div style="display:grid;gap:7px;color:#555f76;font-size:13px">'+(contact||'Add your contact details in the editor.')+'</div></div><div class="sitefoot">© '+new Date().getFullYear()+' '+esc(name)+'. All rights reserved.</div>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exported(){let name=esc(val('bizname')||'My Business'),tag=esc(val('tagline')),about=esc(val('abouttext')),color=val('accent'),phone=esc(val('phone')),tg=esc(val('tg')),addr=esc(val('address')),items=entries().map(i=>'<article><h3>'+esc(i.name)+'</h3><p>'+esc(i.detail)+'</p></article>').join('');return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${name}</title><meta name="description" content="${tag}"><style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui;color:#202437;background:#f7f8fc}header{text-align:center;padding:70px 20px;background:linear-gradient(135deg,#eee7ff,#e3efff)}h1{font-size:clamp(36px,7vw,60px);margin:8px}header p{color:#626a80}main{max-width:900px;margin:35px auto;padding:0 20px}section{background:white;padding:24px;border-radius:16px;margin:18px 0;box-shadow:0 8px 30px #18254a0d}article{border:1px solid #e7e9f0;border-radius:12px;padding:13px;margin:10px 0}article h3{margin:0;color:${color}}a{color:${color}}footer{text-align:center;padding:25px;background:#202437;color:white} .contact{line-height:2}</style><header><small style="color:${color};font-weight:bold;letter-spacing:2px">WELCOME</small><h1>${name}</h1><p>${tag}</p></header><main><section><h2>Our products & services</h2>${items||'<p>Contact us for details.</p>'}</section><section><h2>About us</h2><p>${about}</p></section><section class="contact"><h2>Contact</h2>${phone?'<div>Phone: '+phone+'</div>':''}${tg?'<div>Telegram: '+tg+'</div>':''}${addr?'<div>Address: '+addr+'</div>':''}</section></main><footer>© ${new Date().getFullYear()} ${name}. All rights reserved.</footer></html>`}
+$$('.navtab').forEach(b=>b.addEventListener('click',()=>{$$('.navtab').forEach(x=>x.classList.toggle('active',x===b));['builder','bots','guide'].forEach(id=>$('#'+id).classList.toggle('hidden',id!==b.dataset.view))}));
+$$('[data-template]').forEach(b=>b.addEventListener('click',()=>{template=b.dataset.template;$$('[data-template]').forEach(x=>x.classList.toggle('sel',x===b));let defaults={shop:['ALLY Store','Find something you will love.','Classic T-shirt | 120000\nPremium Hoodie | 250000\nEveryday Cap | 80000'],cafe:['The Cozy Cafe','Fresh coffee, good food and warm moments.','Espresso | 25000\nCappuccino | 32000\nCroissant | 22000'],barber:['Barber Studio','Fresh cuts. Clean style. Book your visit.','Classic haircut | 60000\nBeard trim | 35000\nHair styling | 40000'],portfolio:['Creative Portfolio','A selection of my latest work.','Brand identity | Design project\nWebsite design | Digital project'],services:['Your Service Team','Reliable help when you need it.','Installation | Contact for price\nRepair | Contact for price'],course:['Learning Academy','Learn practical skills step by step.','English course | Beginner to advanced\nComputer skills | Practical lessons']};let d=defaults[template];$('#bizname').value=d[0];$('#tagline').value=d[1];$('#entries').value=d[2];preview()}));
+['bizname','tagline','abouttext','entries','phone','tg','address','accent'].forEach(id=>$('#'+id).addEventListener('input',preview));
+$('#download').addEventListener('click',()=>{let blob=new Blob([exported()],{type:'text/html'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(val('bizname')||'my-business').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html';a.click();URL.revokeObjectURL(url)});
+$('#save').addEventListener('click',()=>{let data={template};['bizname','tagline','owner','phone','tg','address','accent','entries','abouttext'].forEach(id=>data[id]=$('#'+id).value);localStorage.setItem('ally-business-draft',JSON.stringify(data));$('#save').textContent='Saved ✓';setTimeout(()=>$('#save').textContent='Save draft on this device',1600)});
+$('#reset').addEventListener('click',()=>{if(confirm('Reset the current website details?')){localStorage.removeItem('ally-business-draft');location.reload()}});
+let saved=localStorage.getItem('ally-business-draft');if(saved){try{let d=JSON.parse(saved);template=d.template||'shop';Object.keys(d).forEach(k=>{if($('#'+k))$('#'+k).value=d[k]});$$('[data-template]').forEach(b=>b.classList.toggle('sel',b.dataset.template===template))}catch(e){}}
+function showCode(id){let x=examples[id];$('#codetitle').textContent=x.title;$('#code').textContent=x.code;$$('[data-code]').forEach(b=>b.classList.toggle('active',b.dataset.code===id))}
+$$('[data-code]').forEach(b=>b.addEventListener('click',()=>showCode(b.dataset.code)));$('#copycode').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#code').textContent);$('#copycode').textContent='Copied ✓';setTimeout(()=>$('#copycode').textContent='Copy code',1500)}catch(e){$('#copycode').textContent='Select code to copy'}});showCode('shop');preview();
+</script></body></html>
