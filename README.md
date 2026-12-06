@@ -26,6 +26,19 @@ ALLY is a growing digital platform for small businesses, creators and everyday u
 - Export a standalone HTML storefront
 - Telegram bot starter code library (Python and Node.js examples)
 
+## Supabase cloud integration
+
+ALLY now has a first working cloud-integration layer in [Workspace](workspace.html):
+- Supabase email/password account creation, sign-in and sign-out.
+- Per-user workspace lookup using the signup trigger and workspace membership.
+- Cloud loading and upsert sync for website projects, products, orders, customer contacts and media URL records.
+- Row Level Security policies for workspace isolation.
+- A server-side checkout Edge Function that checks published sites, verifies product availability and calculates order totals on the server before creating an unpaid order.
+
+**Setup is still required:** enter your own Supabase Project URL and publishable key in [assets/ally-config.js](assets/ally-config.js), then run the base schema and migrations 002 and 003 in the Supabase SQL Editor. Deploy the Edge Function separately. No credentials are included in this repository.
+
+This is not yet a production-complete platform: Studio and published storefronts are not fully cloud-backed; file binaries, payment processing, email notifications, team invitations, rate limiting, hosting deployments and verified custom domains still need integration. Local deletions are not yet reconciled to cloud records. See [backend setup](backend/README.md).
+
 ## Expanded ALLY Workspace prototype
 
 The workspace now includes local browser-based modules for:
