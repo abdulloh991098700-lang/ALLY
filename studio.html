@@ -181,4 +181,4 @@ $('#reset').addEventListener('click',()=>{if(confirm('Reset the current website 
 let saved=localStorage.getItem('ally-business-draft');if(saved){try{let d=JSON.parse(saved);template=d.template||'shop';Object.keys(d).forEach(k=>{if($('#'+k))$('#'+k).value=d[k]});$$('[data-template]').forEach(b=>b.classList.toggle('sel',b.dataset.template===template))}catch(e){}}
 function showCode(id){let x=examples[id];$('#codetitle').textContent=x.title;$('#code').textContent=x.code;$$('[data-code]').forEach(b=>b.classList.toggle('active',b.dataset.code===id))}
 $$('[data-code]').forEach(b=>b.addEventListener('click',()=>showCode(b.dataset.code)));$('#copycode').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#code').textContent);$('#copycode').textContent='Copied ✓';setTimeout(()=>$('#copycode').textContent='Copy code',1500)}catch(e){$('#copycode').textContent='Select code to copy'}});showCode('shop');preview();
-</script></body></html>
+</script><script src="assets/ally-i18n.js" defer></script>\n</body></html>
