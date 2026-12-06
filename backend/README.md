@@ -48,10 +48,11 @@ The function re-reads product prices from the database and creates an unpaid ord
 ## Current integration status
 
 - `workspace.html` now contains Supabase email/password signup, sign-in, sign-out, workspace loading and cloud upsert sync for websites, products, orders, customer contacts and media URL records. Existing local drafts are imported when the user signs in.
+- `studio.html` can sign in with the same account, save a website draft and its product list to the cloud, and reopen saved website drafts.
 - `assets/ally-config.js` is a placeholder configuration file. Cloud login cannot work until you enter your own Supabase Project URL and publishable key and run all three SQL files.
 - The checkout Edge Function validates that the site is published, checks that products belong to that site and are available, and calculates prices on the server. It creates an unpaid order only; no payment provider, notifications, rate-limit service or storefront checkout UI is connected yet.
 - Actual binary media upload still needs a Supabase Storage bucket and upload policies. Current media sync stores URLs only.
-- The Studio website editor and public websites are not yet fully cloud-backed. The workspace prototype syncs records when signed in, but local deletions are not yet reconciled to the cloud.
+- The Studio editor now saves/loads cloud website drafts and their product records. Public published storefront rendering, local deletion reconciliation and full multi-page content editing are not yet complete.
 
 Never trust totals or product prices sent by a browser. Never expose the service-role key.
 
