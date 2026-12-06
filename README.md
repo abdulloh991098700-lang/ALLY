@@ -1,10 +1,10 @@
 # ALLY
 
-ALLY is a growing digital toolkit for small businesses, creators and everyday users.
+ALLY is a growing digital platform for small businesses, creators and everyday users. Its goal is to make professional websites and simple business management accessible without coding.
 
-## Current features
+## Current frontend
 
-### ALLY Home
+### ALLY Home — `index.html`
 - Word counter and case converter
 - JSON formatter and minifier
 - URL encoder / decoder
@@ -19,25 +19,43 @@ ALLY is a growing digital toolkit for small businesses, creators and everyday us
 - Editable business name, description, contact details, location, brand color and product/service list
 - Save a draft locally in the current browser
 - Export a standalone HTML storefront
-- Telegram bot starter code library (Python and Node.js examples) for shop menus, cafe order demos, appointment requests and FAQs
+- Telegram bot starter code library (Python and Node.js examples)
 
-## Run locally
+## Backend foundation — `backend/`
+
+The first backend foundation is now included:
+- PostgreSQL schema for profiles, workspaces, workspace members, sites, products, orders and order items
+- Supabase Auth signup trigger that creates a profile and a first workspace
+- Row Level Security (RLS) policies to isolate business data by workspace
+- Environment variable template with placeholders only
+
+### Backend setup
+
+See [backend/README.md](backend/README.md). Run [backend/supabase/schema.sql](backend/supabase/schema.sql) in a new Supabase project's SQL Editor. Do not commit real keys. The frontend is not connected to Supabase yet; login, live order intake and hosted publishing are not active.
+
+## Run the current frontend locally
 
 Open `index.html` in a modern browser. Open `studio.html` to use the website builder and bot library.
 
-## Important current limitations
+## Current limitations
 
-The exported business website is a static storefront. It does not yet include hosted customer accounts, a server-side admin dashboard, payment processing, persistent order storage, inventory synchronization or a live booking calendar. Those features require a secure backend and database. Telegram bot snippets are learning starters; they are not deployed or hosted bots.
+The exported business website is a static storefront. It does not yet include hosted customer accounts, a connected server-side admin dashboard, payment processing, public customer order submission, inventory synchronization or a live booking calendar. The database schema is a foundation and requires Supabase project setup plus frontend/server integration before those features work.
+
+Telegram bot snippets are learning starters; they are not deployed or hosted bots.
 
 ## Roadmap
 
-1. Secure user accounts and a workspace for each business.
-2. Hosted website publishing and custom domains.
-3. Real order management, booking calendar and owner dashboard.
-4. Payment provider integrations with appropriate security.
-5. Expanded template marketplace and tested bot templates.
-6. Internationalization and accessibility improvements.
+1. Connect Supabase Auth for signup, login and sessions.
+2. Build a workspace dashboard for managing websites and products.
+3. Add secure server-side order creation, customer notifications and order management.
+4. Add hosted website publishing and custom domains.
+5. Add payment provider integrations and booking calendars.
+6. Expand the template marketplace and tested Telegram bot templates.
+7. Improve internationalization, accessibility and mobile experience.
 
-## Privacy
+## Privacy and security
 
-The current builder saves a draft only in the browser's local storage when the user chooses Save. The exported HTML runs as a static file. No backend is currently connected.
+- Supabase Auth handles passwords; ALLY does not store password values in its own tables.
+- Workspace data is protected by PostgreSQL Row Level Security policies.
+- Customer checkout is intentionally not open to anonymous database inserts. A validated server-side endpoint must be added before accepting public orders.
+- Never expose a Supabase service-role key in browser code or commit secrets to GitHub.
